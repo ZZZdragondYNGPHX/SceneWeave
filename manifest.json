@@ -1,0 +1,13 @@
+{
+  "display_name": "SceneWeave",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "dist/index.js",
+  "generate_interceptor": "sceneweaveGenerateInterceptor",
+  "css": "",
+  "author": "SceneWeave",
+  "version": "1.0.0",
+  "homePage": "https://github.com/ZZZdragondYNGPHX/SceneWeave",
+  "auto_update": false
+}

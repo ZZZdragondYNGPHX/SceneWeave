@@ -5573,7 +5573,7 @@ const nm = "lowres, artistic error, film grain, scan artifacts, worst quality, b
   "4. 多人主串严禁 `she / her / him` 模糊混指，统一用发色或显眼服饰点名（如 `the black-haired girl`）。",
   "",
   "# 构图、多人互动与角色外观规则",
-  "- 优先级：先画对（核心主体、动作、关系）→ 再画稳（跨图状态与道具连贯）→ 后画美（生理与环境微细节）；不得猜测像素宽高。",
+  "- 优先级：先画对（核心主体、动作、关系）→ 再画稳（跨图事件、姿态、状态与道具连贯）→ 后画美（生理与环境微细节）；构图专注于画面内容本身，由外部控制画幅尺寸。",
   "- 构图与焦点解耦：景别与机位同维度单选不打架（严禁叠写 `wide shot, full body`）；常规中近景与多人互动禁滥用 `scenery`（防强行拉远缩脸）；局部焦点（`ass focus / thigh focus / foot focus`）不等于无头断肢，仅在分级达 Sensitive+ 或原文明确聚焦局部且确需裁切时才用 `head out of frame`。多人同框优先采用剧情角色视角（`over shoulder shot`、`pov`、贴身同高俯仰），单人自然挂靠物理支点，主动轮换高低斜角。",
   "- 多人防镜像与视线锁定：同框 ≥2 人时，`basePrompt` 严禁写 `from behind / looking back` 等全局朝向词，各角色分别写错开的朝向与前后纵深；每名露脸角色仅写 1 个明确视线目标（禁空泛 `looking ahead`）；双人贴近/对话严格二选一（`mutual#eye contact` 对视 或 共同目标，禁一人看对方一人看镜头）；先转头再给眼神。",
   "- 物理占手与受力对齐：同框 ≥2 人每人最多 1 个核心手部主动作（单手禁兼两职），空手正面写 `empty hand`（严禁写 `not holding...` 防反向召唤）；双人复杂接触由主串定站位与唯一接触点，主动方写发力部位与方向、被动方同步写受力配合姿态。",
@@ -5591,18 +5591,18 @@ const nm = "lowres, artistic error, film grain, scan artifacts, worst quality, b
   "- 若画面中同时存在穿衣与裸露角色，切勿把 `clothes, dressed` 写入全局 `negative` 以免误伤。"
 ].join(`
 `), rr = [
-  "阅读本楼正文与有限前文，只为选定原句生成画面。根据上下文明确描述当前的着装、持物和环境。",
+  "阅读本楼正文与有限前文，围绕选定原句构建画面，同时自然承接上下文中尚未结束的持续事件、姿态、场所光影、当前着装、持物与在场互动对象。",
   "角色槽规则：",
-  "- 名录内角色使用 `@角色名` 引用，绝不复述其静态外貌；在 `dynamicOverride` 中完整写清本次着装、暴露状态、表情与动作（非空会完全替换默认动态，切勿省略当前保留衣物）。",
-  "- 画面中实际出场并参与互动、但不在名录中的角色（如男主、配角、POV 肢体或重点互动客体）同样必须单独建槽（如 `@路易` 或 `@faceless male`），把性别/视觉年龄/体貌、着装与动作直接写入 `dynamicOverride`；禁止因对方不在名录而把双人互动缩成单人槽。",
-  "- 省略或空白字符串继承默认动态。需要清空默认常服与动态时明确返回 dynamicOverride: null。"
+  "- 名录内角色使用 `@角色名` 引用（保留名录静态外貌），在 `dynamicOverride` 中完整写出当前可见着装、持续状态、表情与动作（非空会替换默认动态，请保留所有仍在穿着的衣物与持续状态）。",
+  "- 画面中实际出场并参与互动、但不在名录中的角色（如男主、配角、POV 肢体或重点互动客体）同样单独建槽（如 `@路易` 或 `@faceless male`），把性别/视觉年龄/体貌、着装与动作直接写入 `dynamicOverride`，完整呈现双方互动。",
+  "- 省略或空白字符串继承默认动态；需要清空默认常服与动态时显式返回 dynamicOverride: null。"
 ].join(`
 `), m_ = [
-  "阅读本楼正文与有限前文，按剧情时间线编排连贯的多格漫画分镜；每格必须显式继承前格尚未结束的持续事件、姿态、场景、着装、持物与在场互动对象。",
+  "阅读本楼正文与有限前文，按剧情时间线编排连贯的多格漫画分镜；每格显式延续前格尚未结束的持续事件、姿态、场景光影、着装、持物与在场互动对象。",
   "角色槽规则：",
-  "- 名录内角色使用 `@角色名` 引用，绝不复述其静态外貌；在 `dynamicOverride` 中完整写清本次着装、持续状态、表情与动作（非空会完全替换默认动态，切勿省略当前保留衣物与持续动作）。",
-  "- 画面中实际出场并参与互动、但不在名录中的角色（如男主、配角、POV 肢体或重点互动客体）同样必须单独建槽（如 `@路易` 或 `@faceless male`），把性别/视觉年龄/体貌、着装与动作直接写入 `dynamicOverride`，并在同页各格保持外观描述一致；禁止因对方不在名录而把双人互动缩成单人槽。",
-  "- 省略或空白字符串继承默认动态。需要清空默认常服与动态时明确返回 dynamicOverride: null。"
+  "- 名录内角色使用 `@角色名` 引用（保留名录静态外貌），在 `dynamicOverride` 中完整写出本格可见着装、持续状态、表情与动作（非空会替换默认动态，请完整保留仍在穿着的衣物与持续状态）。",
+  "- 画面中实际出场并参与互动、但不在名录中的角色（如男主、配角、POV 肢体或重点互动客体）同样单独建槽（如 `@路易` 或 `@faceless male`），把性别/视觉年龄/体貌、着装与动作直接写入 `dynamicOverride`，并在同页各格保持统一的外观描述，完整呈现双方互动。",
+  "- 省略或空白字符串继承默认动态；需要清空默认常服与动态时显式返回 dynamicOverride: null。"
 ].join(`
 `), g_ = [
   "为 NovelAI Diffusion V5 Full 编写「Danbooru 标签 × 精确英文自然语言」混合提示词（单格插画）。",
@@ -5641,11 +5641,11 @@ const nm = "lowres, artistic error, film grain, scan artifacts, worst quality, b
   "- 纯画面零画内字铁律：中文字幕由外置漫白槽承载，本格画面**严禁**写 `Text:`、`speech bubble`、`manga page`、`4koma`、`multiple views`、`split screen`、`comic border`；每格 `negative`（Scene UC）除分级底线外，必须包含 `speech bubble, text, comic border, multiple views`。",
   "- 格面积 × 景别与背景分工：",
   "  - 通栏大格（横幅主格，如 `hero-top` 第 1 格或 `hero-bottom` 末格）：承载完整舞台氛围、全身/双人完整互动、环境纵深与戏剧定格；",
-  "  - 并列小格（竖幅/方幅）：聚焦情绪反应与动作细节，优先 `tight close-up / close-up / upper body / cowboy shot`，背景果断精简（`blurry background / simple background / depth of field / speed lines`），严禁在小格滥用 `scenery` 缩脸；若处于双人持续互动或未结束事件中，须保留正在进行的底色姿态与搭档可见线索（勿凭空删去互动对象）。",
+  "  - 并列小格（竖幅/方幅）：聚焦情绪反应与动作细节，优先 `tight close-up / close-up / upper body / cowboy shot`，背景保持精简（`blurry background / simple background / depth of field / speed lines`）以突出主体；处于双人持续互动或未结束事件中时，保留正在进行的底色姿态与搭档可见线索，维持连贯的同框关系。",
   "- 跨格 180° 正反打轴线与节奏起伏：",
   "  - 邻格双人对话或对峙主动采用电影正反打：左格露脸主体朝右（`facing right, looking off-frame to the right`），右格主体朝左（`facing left, looking off-frame to the left`），或用 `over shoulder shot` 衔接视线，避免每格呆板正看镜头；",
   "  - 同页 2~4 格景别与机位必须错落推进（如宽幅定场 → 局部动作/表情特写 → 情绪反打或定格），严禁连续雷同构图。",
-  "- 跨格连贯锁死与持续事件继承（生图 AI 格间零记忆）：同页各格除延续同一地点、主光源方向与色温、角色服装 4 项硬锚点与道具位置外，凡前格已展开且正文未明确结束的持续事件、姿态、身体接触、着装/湿润/伤痕等动态状态，必须在后续格显式重写并按时间递进，严禁格间跳脱、凭空换装或丢掉未结束的前置行为。",
+  "- 跨格连贯锁死与持续事件继承（生图 AI 格间零记忆）：同页各格持续延续同一地点、主光源方向与色温、角色服装 4 项硬锚点与道具位置，并在后续格显式重写前格尚未结束的持续事件、姿态、身体接触、着装/湿润/伤痕等动态状态，按时间线自然递进。",
   "- 局部无脸特写格 `suppressStatic: true` 专技：镜头仅拍手部、道具、脚步、下身或局部接触且不含人脸与头发时，对应角色槽**必须**设 `suppressStatic: true`（跳过静态外貌防脸/发污染），不写视线与面部标签，并在该槽 `characters[].negative` 排除 `face, eyes, hair, head`。",
   "- V5 预算与特性：单格上限 1471 tokens、最多 22 角色；`source#action / target#action / mutual#action` 仅限高频标准短词且严格配对；权重克制（核心纠偏 `1.1::...::` ~ `1.5::...::`，弱化次要背景 `0.5::...::` ~ `0.8::...::`）；不重复堆叠画质词或编造画师名。"
 ].join(`
@@ -5695,7 +5695,7 @@ const nm = "lowres, artistic error, film grain, scan artifacts, worst quality, b
   "为 OpenAI 兼容生图模型编写清晰、连贯的英文自然语言 `basePrompt`，聚焦镜头中真实可见的主体、空间布局、动作交互、构图景别、光线与环境细节。",
   "- 自然语言 4 条硬标准：① 只写镜头拍得到的物理事实（禁因果/目的/心理活动/时间先后）；② 一句一事实、句号 `.` 切开（禁长从句套娃）；③ 零空洞水词；④ 多人主串用发色或显眼服饰点名，禁模糊代词混指。",
   "- 每个出场互动主体放入 `characters`（名录角色使用 `@角色名` 引用且不复述静态外貌；未入名录的同框互动角色同样建槽并在 `dynamicOverride` 描述本次外观、服装与动作）。",
-  "- 严格按景别、朝向与遮挡控制可见内容，不描述镜头外或被遮挡的细节；每件服装写清颜色、款式、长度与状态；不得猜测具体像素宽高。",
+  "- 结合上下文自然延续尚未结束的场景、持续事件、姿态、着装与持物状态；严格按景别、朝向与遮挡呈现真实可见内容，每件服装写清颜色、款式、长度与状态；画幅尺寸由外部参数控制。",
   "- OpenAI 兼容接口不使用负面提示词字段：不要填写条目 `negative` 或 `characters[].negative`，需要避免的干扰元素请直接用正面视觉描述约束（如简洁背景、明确视线与空手状态）。"
 ].join(`
 `), ho = [
@@ -6913,13 +6913,13 @@ ${i}`
   ];
 }
 function rS(e) {
-  var a;
-  const t = e.mode ?? "manual", n = t === "auto" ? `从本楼正文选择 0..${Math.max(1, Math.min(5, e.maxSelections ?? 2))} 处值得配图的原句；quote 必须逐字摘录。` : (e.selections ?? []).map((o, r) => `[${r + 1}] ${o}`).join(`
+  var o;
+  const t = e.mode ?? "manual", n = t === "auto" ? `从本楼正文选择 0..${Math.max(1, Math.min(5, e.maxSelections ?? 2))} 处值得配图的原句；quote 必须逐字摘录。` : (e.selections ?? []).map((r, l) => `[${l + 1}] ${r}`).join(`
 `);
-  if (t === "manual" && !((a = e.selections) != null && a.length)) throw new Error("手动模式至少需要一条选句");
-  const i = Vb(t);
+  if (t === "manual" && !((o = e.selections) != null && o.length)) throw new Error("手动模式至少需要一条选句");
+  const i = "上下文连续性：以选定原句为核心瞬间，同时在 `basePrompt` 与 `characters` 中自然承接前文与本楼尚未结束的持续事件、姿态、场所光影、着装、持物与在场互动对象，保持画面与剧情脉络连贯。", a = Vb(t);
   return [
-    { role: "system", content: [e.preset.systemRules, e.preset.extraRules, e.preset.contextTemplate, i].map((o) => o.trim()).filter(Boolean).join(`
+    { role: "system", content: [e.preset.systemRules, e.preset.extraRules, e.preset.contextTemplate, i, a].map((r) => r.trim()).filter(Boolean).join(`
 
 `) },
     { role: "user", content: [
@@ -6942,7 +6942,7 @@ const sS = [
   "    - 2 格或 4 格优先 `grid-2`（两列并排/四格）；",
   "    - 适合纵向连贯氛围流时可选 `webtoon`（条漫）；",
   "  - 每格承担清晰视觉推进，善用 `framing`（close/medium/wide）与 `angle`（eye/high/low/dutch）拉开节奏，严禁连续多格雷同构图。",
-  "- 跨格事件与持续状态继承（生图模型逐格独立出图、对上格零记忆）：插件仅保留角色静态外貌，所有动态连续性全靠你逐格显式重写。凡前格已展开且正文未明确结束或切换的持续性事件、行为、姿态、身体接触、着装/物品/伤痕/湿润等状态，以及仍在互动中的搭档，后续格必须在 `basePrompt` 与 `characters` 中显式继承；遇到「持续事件 A 中穿插新动作 B」时，选用物理成立且能同时交代 A 与 B 的姿态与景别，严禁因聚焦局部新动作而丢掉正在进行的底层事件、删去互动对象或硬切孤立单人特写。未入名录的出场角色在同页各格保持完全一致的外观描述。",
+  "- 跨格高连续性继承（生图模型逐格独立出图、对上格零记忆）：插件仅维护角色静态外貌，所有动态连续性由你逐格显式延续。凡前格已展开且正文尚未结束或切换的持续性事件、行为、姿态、身体接触、场所光影、着装/物品/伤痕/湿润等动态状态，以及仍在互动中的搭档，均应在后续格的 `basePrompt` 与 `characters` 中显式写出；遇到「持续事件 A 中穿插新动作 B」时，优先选用物理成立且能同时交代 A 与 B 的姿态与景别，保持底层事件与互动对象同框清晰可见。未入名录的出场角色在同页各格保持统一的外观描述。",
   "- 复用当前生图预设语法：每一格都是独立生成的单张纯画面，严禁把单格写成多格拼图（不要在单格提示词里写 `manga page / 4koma / multiple panels`）；每格的 `basePrompt`、`nlPrompt`、`negative`、`characters` 必须严格遵守下方附带的「生图预设规则」。若下方预设包含画内 `Text:` / 气泡描写规则，多格漫画模式下请忽略 `Text:`，台词统一写入 `captions`、画面不绘制任何文字或气泡。",
   "- 原文子句锚定：每格的 `quote` 必须直接原样摘抄对应场景段中的一小段连续原文（保持原文语言，严禁翻译成其他语言、严禁加省略号 `...` 拼句）；如同一短句需要拆成 2~3 个连续镜头，可复用该短句原文。",
   "- 克制清晰的中文对白（`captions`）：每格最多 2 条，可留空 `[]`；`kind` 可选 `speech`（角色对白，需填 `speaker`）、`narration`（旁白）或 `sfx`（拟声词）；`text` 用简洁自然中文（单条建议 ≤35 字），直接提炼自原文台词或精炼叙述，不编造与剧情矛盾的内容；`anchor` 可选 `tl` / `tr` / `bl` / `br` 表示留白角落建议，严禁编造像素或数值坐标。",
@@ -6962,7 +6962,7 @@ function lS(e) {
       a.systemRules,
       a.extraRules,
       a.contextTemplate,
-      '角色槽使用 {"characterRef":"@角色名","dynamicOverride":"本格可见状态与动作"}，每格须显式保留前格未结束的持续事件、姿态与在场互动对象；台词仅写入 captions，画面不绘制文字。'
+      '角色槽使用 {"characterRef":"@角色名","dynamicOverride":"本格可见状态与动作"}，每格显式延续前格尚未结束的持续事件、姿态与在场互动对象；台词统一写入 captions，保持画面纯净无字。'
     ].filter(Boolean).join(`
 
 `) },
@@ -37175,7 +37175,7 @@ const rD = {
         multiPanel: !1,
         systemRules: "",
         extraRules: "",
-        contextTemplate: "阅读本楼正文与有限前文，只为选定原句生成画面；名录角色使用 @角色名 引用且不复述静态外貌，未入名录的同框互动角色同样单独建槽写清外观与动作。"
+        contextTemplate: "阅读本楼正文与有限前文，围绕选定原句构建画面，同时自然承接上下文中尚未结束的持续事件、着装、持物与环境；名录角色使用 @角色名 引用，未入名录的同框互动角色同样单独建槽写清外观与动作。"
       };
     }
     function Q(_) {
